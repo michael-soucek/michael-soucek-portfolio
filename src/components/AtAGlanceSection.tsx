@@ -1,128 +1,85 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
+import { useIsEurope, WORK_AUTH } from '../utils/useRegion';
 
-const euCountries = [
-  'AT', 'BE', 'BG', 'CY', 'CZ', 'DE', 'DK', 'EE', 'ES', 'FI', 'FR', 'GR', 'HR',
-  'HU', 'IE', 'IT', 'LT', 'LU', 'LV', 'MT', 'NL', 'PL', 'PT', 'RO', 'SE', 'SI',
-  'SK', 'NO', 'CH', 'IS', 'LI', 'GB',
-];
-
-const euWorkAuthorizationText =
-  'Hungarian / EU citizen — full right to work across the EU/EEA. EU citizen eligible for Swiss work authorization via the EU/EFTA route. No employer visa sponsorship required.';
-
-const usWorkAuthorizationText =
-  'American citizen — full right to work across the United States. No employer visa sponsorship required.';
-
-const facts = [
+const thread = [
   {
-    icon: (
-      <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.75" viewBox="0 0 24 24" aria-hidden="true">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M20 7H4a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z" />
-        <path strokeLinecap="round" strokeLinejoin="round" d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2" />
-      </svg>
-    ),
-    label: 'Current Role',
-    value: 'Software Engineer at CVS Health',
+    when: '2023',
+    where: 'CVS.com product pages',
+    what: 'Fixed WCAG 2.1 issues across product detail pages, served as the squad’s accessibility reviewer, and wrote the review criteria the team adopted.',
   },
   {
-    icon: (
-      <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.75" viewBox="0 0 24 24" aria-hidden="true">
-        <polyline strokeLinecap="round" strokeLinejoin="round" points="16 18 22 12 16 6" />
-        <polyline strokeLinecap="round" strokeLinejoin="round" points="8 6 2 12 8 18" />
-      </svg>
-    ),
-    label: 'Core Stack',
-    value: 'Angular · React · Next.js · TypeScript',
+    when: '2026',
+    where: 'CVS.com scheduling',
+    what: 'Resolved dozens of accessibility defects in the booking flows: keyboard navigation, focus management, and component behavior.',
   },
   {
-    icon: (
-      <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.75" viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="12" cy="12" r="10" />
-        <line x1="2" y1="12" x2="22" y2="12" />
-        <path strokeLinecap="round" strokeLinejoin="round" d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" />
-      </svg>
-    ),
-    label: 'Work Authorization',
-    value: euWorkAuthorizationText,
+    when: '2026',
+    where: 'CVS Health app, in Flutter',
+    what: 'Took the same practice into a new framework: accessibility fixes were among my first contributions to Health Records.',
   },
   {
-    icon: (
-      <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.75" viewBox="0 0 24 24" aria-hidden="true">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4" />
-        <path strokeLinecap="round" strokeLinejoin="round" d="M12 2a10 10 0 100 20A10 10 0 0012 2z" />
-      </svg>
-    ),
-    label: 'Specialties',
-    value:
-      'Enterprise frontend · Accessibility (WCAG 2.1) · API integration · Reusable component systems · Production releases',
-  },
-  {
-    icon: (
-      <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.75" viewBox="0 0 24 24" aria-hidden="true">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0H5m14 0h2M5 21H3" />
-        <path strokeLinecap="round" strokeLinejoin="round" d="M9 7h6M9 11h6M9 15h4" />
-      </svg>
-    ),
-    label: 'Domain',
-    value: 'Healthcare technology — public-facing and internal tools',
-  },
-  {
-    icon: (
-      <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.75" viewBox="0 0 24 24" aria-hidden="true">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a4 4 0 00-4-4h-1M9 20H4v-2a4 4 0 014-4h1m6-4a4 4 0 11-8 0 4 4 0 018 0z" />
-        <circle cx="12" cy="7" r="4" />
-      </svg>
-    ),
-    label: 'Collaboration',
-    value: 'Design teams · Backend engineers · Product · DevSecOps',
+    when: 'Own time',
+    where: 'checkaccessibility.org',
+    what: 'Built a free WCAG checker for websites and PDFs on my own time, from the scanning server to a browser extension.',
   },
 ];
 
 const AtAGlanceSection: React.FC = () => {
-  const [isEurope, setIsEurope] = useState(true);
-
-  useEffect(() => {
-    fetch('https://ipapi.co/json/')
-      .then((r) => r.json())
-      .then((data) => {
-        if (typeof data?.country_code === 'string') {
-          setIsEurope(euCountries.includes(data.country_code));
-        }
-      })
-      .catch(() => {});
-  }, []);
+  const isEurope = useIsEurope();
 
   return (
-    <section id="about" className="py-20 bg-white">
-      <div className="max-w-5xl mx-auto px-6">
-        <div className="mb-10 text-center">
-          <p className="section-label mb-3">Quick Facts</p>
-          <h2 className="text-3xl font-extrabold tracking-tight text-slate-900">At a Glance</h2>
-          <div className="accent-bar mx-auto mt-4" />
-        </div>
+    <section id="about" className="py-20 sm:py-28 scroll-mt-16">
+      <div className="page grid lg:grid-cols-[1fr_1.35fr] gap-12 lg:gap-20">
+        <div>
+          <p className="kicker-accent mb-4">About</p>
+          <h2 className="section-title">
+            The thread through my work: <span className="italic text-accent">accessibility.</span>
+          </h2>
+          <p className="mt-6 text-lg text-ink-soft leading-relaxed">
+            On every team I have joined, accessibility has become part of my job: keyboard navigation,
+            focus, screen readers, semantic markup. In healthcare that is not polish. It decides whether
+            someone can book a vaccine or read their own records.
+          </p>
+          <p className="mt-4 text-lg text-ink-soft leading-relaxed">
+            I also pick up new stacks fast. I went from Angular and React to shipping Flutter features
+            in two months.
+          </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {facts.map((fact) => {
-            const displayValue =
-              fact.label === 'Work Authorization'
-                ? (isEurope ? euWorkAuthorizationText : usWorkAuthorizationText)
-                : fact.value;
-
-            return (
-            <div
-              key={fact.label}
-              className="bg-white border border-gray-200 rounded-lg px-5 py-5 flex items-start gap-4"
-            >
-              <div className="shrink-0 mt-0.5 text-blue-600">{fact.icon}</div>
-              <div>
-                <p className="text-xs uppercase tracking-widest text-gray-400 font-semibold mb-1">
-                  {fact.label}
-                </p>
-                <p className="text-sm text-gray-800 leading-relaxed">{displayValue}</p>
-              </div>
+          <dl className="mt-10 grid sm:grid-cols-2 gap-x-8 gap-y-6 border-t border-line pt-8">
+            <div>
+              <dt className="kicker">Work authorization</dt>
+              <dd className="mt-2 text-[0.95rem] text-ink leading-snug">{isEurope ? WORK_AUTH.eu : WORK_AUTH.us}</dd>
             </div>
-            );
-          })}
+            <div>
+              <dt className="kicker">Languages</dt>
+              <dd className="mt-2 text-[0.95rem] text-ink leading-snug">English (native), Hungarian and German (conversational)</dd>
+            </div>
+            <div>
+              <dt className="kicker">Domain</dt>
+              <dd className="mt-2 text-[0.95rem] text-ink leading-snug">Healthcare: customer-facing apps and internal pharmacy tools</dd>
+            </div>
+            <div>
+              <dt className="kicker">Works with</dt>
+              <dd className="mt-2 text-[0.95rem] text-ink leading-snug">Product, UX, backend, QA, accessibility and analytics teams</dd>
+            </div>
+          </dl>
         </div>
+
+        <ol className="relative border-l border-line ml-2 lg:mt-14">
+          {thread.map((t, i) => (
+            <li key={i} className="relative pl-8 pb-10 last:pb-0">
+              <span
+                aria-hidden="true"
+                className={`absolute -left-[7px] top-1.5 w-[13px] h-[13px] rounded-full border-2 ${
+                  i === thread.length - 1 ? 'bg-accent border-accent' : 'bg-paper border-accent'
+                }`}
+              />
+              <p className="kicker">{t.when}</p>
+              <h3 className="mt-1.5 font-display text-[1.9rem] leading-tight text-ink">{t.where}</h3>
+              <p className="mt-2 text-ink-soft leading-relaxed">{t.what}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

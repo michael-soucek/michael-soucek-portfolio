@@ -1,98 +1,34 @@
 import React from 'react';
 
-const skillGroups = [
-  {
-    label: 'Frameworks',
-    accentColor: 'bg-blue-500',
-    skills: ['Angular', 'React', 'Next.js'],
-  },
-  {
-    label: 'Languages',
-    accentColor: 'bg-blue-500',
-    skills: ['TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'SCSS'],
-  },
-  {
-    label: 'Styling',
-    accentColor: 'bg-blue-500',
-    skills: ['Tailwind CSS', 'Sass'],
-  },
-  {
-    label: 'Testing',
-    accentColor: 'bg-blue-500',
-    skills: ['Vitest', 'Jest'],
-  },
-  {
-    label: 'Tooling & DevOps',
-    accentColor: 'bg-blue-500',
-    skills: ['Docker', 'CircleCI', 'Harness', 'Vite', 'Webpack', 'Vercel', 'Git', 'GitHub'],
-  },
-  {
-    label: 'APIs & Auth',
-    accentColor: 'bg-blue-500',
-    skills: ['REST', 'OAuth2'],
-  },
-  {
-    label: 'Platforms & CMS',
-    accentColor: 'bg-blue-500',
-    skills: ['AEM'],
-  },
-  {
-    label: 'Security',
-    accentColor: 'bg-blue-500',
-    skills: ['Snyk', 'GitLeaks'],
-  },
-  {
-    label: 'Accessibility',
-    accentColor: 'bg-blue-500',
-    skills: ['WCAG 2.1', 'Semantic HTML', 'ARIA Patterns', 'Screen Reader Optimization'],
-  },
-  {
-    label: 'Back-End & Databases',
-    accentColor: 'bg-blue-500',
-    skills: ['Node.js', 'Express.js', 'PostgreSQL', 'SQL', 'Postman'],
-  },
-  {
-    label: 'AI Tools',
-    accentColor: 'bg-blue-500',
-    skills: ['GitHub Copilot', 'Windsurf', 'ChatGPT'],
-  },
+const groups = [
+  { label: 'Every day', note: 'What I ship production code in', skills: ['TypeScript', 'Angular', 'RxJS', 'React', 'Next.js', 'Flutter', 'Dart', 'HTML', 'CSS / Sass', 'Tailwind CSS'] },
+  { label: 'Accessibility', note: 'My specialty', skills: ['WCAG 2.1 / 2.2', 'ARIA patterns', 'Semantic HTML', 'Keyboard and focus management', 'Screen-reader testing', 'axe-core'] },
+  { label: 'Quality', note: 'Tests alongside every change', skills: ['Vitest', 'Jest', 'React Testing Library', 'Playwright'] },
+  { label: 'Platform', note: 'What the features plug into', skills: ['Adobe Experience Manager', 'Adobe Analytics', 'REST APIs', 'OAuth / SSO', 'LaunchDarkly'] },
+  { label: 'Delivery', note: 'From commit to production', skills: ['Git / GitHub', 'Docker', 'CircleCI', 'Harness', 'Snyk', 'Vite'] },
+  { label: 'Also', note: 'Comfortable, not my focus yet', skills: ['Node.js', 'Express', 'PostgreSQL', 'SQLite', 'Figma'] },
 ];
 
-const SkillsSection: React.FC = () => {
-  return (
-    <section id="skills" className="py-24 bg-[#f8f7f4]">
-      <div className="max-w-5xl mx-auto px-6">
-        {/* Header */}
-        <div className="mb-14 text-center">
-          <p className="section-label mb-3">Expertise</p>
-          <h2 className="text-4xl font-extrabold tracking-tight text-slate-900">Technical Skills</h2>
-          <div className="accent-bar mx-auto mt-4" />
-        </div>
-
-        {/* Skill groups — flat list layout */}
-        <div className="space-y-0 divide-y divide-gray-200 border-t border-b border-gray-200">
-          {skillGroups.map((group) => (
-            <div key={group.label} className="flex flex-col sm:flex-row sm:items-start gap-4 py-6">
-              <div className="sm:w-40 shrink-0 flex items-center gap-2 pt-0.5">
-                <span className="w-1 h-4 rounded-full bg-blue-500 inline-block shrink-0" />
-                <span className="text-xs uppercase tracking-widest text-gray-500 font-semibold">{group.label}</span>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {group.skills.map((skill) => (
-                  <span
-                    key={skill}
-                    className="px-3 py-1.5 bg-white border border-gray-200 rounded text-sm text-gray-700 font-medium"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
+const SkillsSection: React.FC = () => (
+  <section id="skills" className="py-20 sm:py-28 scroll-mt-16">
+    <div className="page">
+      <div className="max-w-2xl mb-12">
+        <p className="kicker-accent mb-4">Skills</p>
+        <h2 className="section-title">The toolkit</h2>
       </div>
-    </section>
-  );
-};
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-line">
+        {groups.map((g) => (
+          <div key={g.label} className="border-r border-b border-line p-6 sm:p-7 bg-white/50">
+            <h3 className="font-display text-[1.75rem] leading-none text-ink">{g.label}</h3>
+            <p className="mt-2 text-sm text-ink-faint">{g.note}</p>
+            <ul className="mt-5 flex flex-wrap gap-1.5">
+              {g.skills.map((s) => <li key={s} className="tag">{s}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+);
 
 export default SkillsSection;

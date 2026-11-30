@@ -1,164 +1,78 @@
-import React, { useState } from 'react';
-import { projects, personalProjects, platformRows } from '../data/projects';
+import React, { useRef, useState } from 'react';
+import { projects, platformRows } from '../data/projects';
 import ProjectCard from './ProjectCard';
 
-const SHOW_PERSONAL_PROJECTS = false;
-
 const ProjectsSection: React.FC = () => {
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [active, setActive] = useState(0);
+  const tabs = useRef<Array<HTMLButtonElement | null>>([]);
+
+  const move = (i: number) => {
+    const next = (i + projects.length) % projects.length;
+    setActive(next);
+    tabs.current[next]?.focus();
+  };
 
   return (
-    <section id="projects" className="py-24 bg-[#f8f7f4]">
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="mb-12 text-center">
-          <p className="section-label mb-3">Enterprise Projects · CVS Health</p>
-          <h2 className="text-4xl font-extrabold tracking-tight text-slate-900">Projects</h2>
-          <div className="accent-bar mx-auto mt-4" />
+    <section id="projects" className="py-20 sm:py-28 scroll-mt-16">
+      <div className="page">
+        <div className="max-w-2xl mb-12">
+          <p className="kicker-accent mb-4">Work at CVS Health</p>
+          <h2 className="section-title">Six products, one company</h2>
+          <p className="mt-5 text-lg text-ink-soft leading-relaxed">
+            From a pharmacy tool used in 9,000+ stores to the Health Records screens in the CVS Health app.
+          </p>
         </div>
 
-        <div className="md:flex md:items-start md:gap-8 mb-16">
-
-          {/* Project nav */}
-          <nav aria-label="Project list" className="md:w-1/3 mb-6 md:mb-0">
-            <ul className="space-y-2">
-              {projects.map((p, idx) => (
-                <li key={p.id}>
-                  <button
-                    onClick={() => setActiveIndex(idx)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'ArrowDown') setActiveIndex((i) => Math.min(projects.length - 1, i + 1));
-                      if (e.key === 'ArrowUp') setActiveIndex((i) => Math.max(0, i - 1));
-                    }}
-                    aria-pressed={idx === activeIndex}
-                    className={`w-full text-left px-4 py-3 rounded transition-all border focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 ${
-                      idx === activeIndex
-                        ? 'bg-white border-gray-300 '
-                        : 'bg-transparent border-transparent hover:bg-white hover:border-gray-200'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className={`font-semibold text-sm ${idx === activeIndex ? 'text-blue-600' : 'text-gray-800'}`}>
-                        {p.title}
-                      </span>
-                      <span className={`shrink-0 text-xs font-medium px-2 py-0.5 rounded-full ${
-                        p.status === 'Ongoing'
-                          ? 'bg-green-100 text-green-700'
-                          : 'bg-gray-100 text-gray-500'
-                      }`}>
-                        {p.status}
-                      </span>
-                    </div>
-                    <div className="text-xs text-gray-400 mt-0.5">{p.timeline}</div>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          {/* Active project card */}
-          <div className="md:w-2/3">
-            <ProjectCard project={projects[activeIndex]} />
+        <div className="grid lg:grid-cols-[19rem_1fr] gap-6 lg:gap-10 items-start">
+          <div role="tablist" aria-label="Projects" aria-orientation="vertical" className="flex lg:flex-col gap-2 overflow-x-auto lg:overflow-visible -mx-4 px-4 lg:mx-0 lg:px-0 pb-2 lg:pb-0">
+            {projects.map((p, i) => (
+              <button
+                key={p.id}
+                ref={(el) => { tabs.current[i] = el; }}
+                role="tab"
+                id={`tab-${p.id}`}
+                aria-selected={i === active}
+                aria-controls="project-panel"
+                tabIndex={i === active ? 0 : -1}
+                onClick={() => setActive(i)}
+                onKeyDown={(e) => {
+                  if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); move(i + 1); }
+                  if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); move(i - 1); }
+                  if (e.key === 'Home') { e.preventDefault(); move(0); }
+                  if (e.key === 'End') { e.preventDefault(); move(projects.length - 1); }
+                }}
+                className={`shrink-0 w-64 lg:w-full text-left px-4 py-3.5 rounded-[4px] border transition-colors ${
+                  i === active ? 'bg-white border-ink/20 shadow-sm' : 'border-transparent hover:bg-white/70 hover:border-line'
+                }`}
+              >
+                <span className="flex items-baseline justify-between gap-3">
+                  <span className={`font-semibold text-[0.95rem] ${i === active ? 'text-accent' : 'text-ink'}`}>{p.title}</span>
+                </span>
+                <span className="block mt-0.5 font-mono text-[0.7rem] text-ink-faint">
+                  {p.timeline}{p.status === 'Ongoing' ? ' · current' : ''}
+                </span>
+              </button>
+            ))}
           </div>
 
-        </div>
-
-        {/* Platform & Security table */}
-        <div className="mb-20">
-          <p className="section-label mb-2">Platform &amp; Security</p>
-          <h3 className="text-2xl font-bold tracking-tight text-slate-900 mb-1">Under the Hood</h3>
-          <p className="text-sm text-slate-400 mb-5">The infrastructure and tooling work that runs beneath every feature.</p>
-          <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white shadow-sm">
-            <table className="w-full text-sm text-left">
-              <thead>
-                <tr className="border-b border-gray-100 bg-gray-50">
-                  <th className="px-5 py-3 font-semibold text-gray-700 w-1/6">Area</th>
-                  <th className="px-5 py-3 font-semibold text-gray-700 w-1/4">Tools</th>
-                  <th className="px-5 py-3 font-semibold text-gray-700">Impact</th>
-                </tr>
-              </thead>
-              <tbody>
-                {platformRows.map((row, i) => (
-                  <tr key={i} className={i < platformRows.length - 1 ? 'border-b border-gray-100' : ''}>
-                    <td className="px-5 py-4 font-semibold text-gray-800">{row.area}</td>
-                    <td className="px-5 py-4">
-                      <div className="flex flex-wrap gap-1.5">
-                        {row.tools.split(',').map(t => (
-                          <span key={t} className="text-xs bg-blue-50 text-blue-700 px-2 py-0.5 rounded-md font-medium">{t.trim()}</span>
-                        ))}
-                      </div>
-                    </td>
-                    <td className="px-5 py-4 text-gray-600">{row.impact}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div role="tabpanel" id="project-panel" aria-labelledby={`tab-${projects[active].id}`}>
+            <ProjectCard project={projects[active]} />
           </div>
         </div>
 
-        {/* Personal Projects */}
-        {SHOW_PERSONAL_PROJECTS && (
-        <div>
-          <div className="mb-8">
-            <p className="section-label mb-3">Side Work</p>
-            <h2 className="text-3xl font-extrabold tracking-tight text-slate-900">Personal Projects</h2>
-            <div className="accent-bar mt-4" />
-          </div>
-
-          <div className="grid sm:grid-cols-2 gap-4">
-            {personalProjects.map((proj) => {
-              const techItems = proj.tech ? proj.tech.split(',').map(t => t.trim()) : [];
-              return (
-                <article key={proj.id} className="bg-white border border-gray-200 rounded-lg overflow-hidden">
-                  <div className="h-0.5 w-full bg-slate-300" />
-                  <div className="p-5">
-                    <h3 className="text-lg font-bold text-gray-900 mb-2">{proj.title}</h3>
-                    <p className="text-sm text-gray-600 mb-1">{proj.description}</p>
-                    <p className="text-sm text-gray-500 italic mb-4">{proj.reason}</p>
-
-                    {techItems.length > 0 && (
-                      <div className="flex flex-wrap gap-1.5 mb-4">
-                        {techItems.map((t) => (
-                          <span key={t} className="text-xs bg-white border border-gray-200 text-gray-600 px-2.5 py-1 rounded font-medium">{t}</span>
-                        ))}
-                      </div>
-                    )}
-
-                    <div className="flex flex-wrap gap-3">
-                      {proj.github && (
-                        <a
-                          href={proj.github}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 border border-slate-200 hover:border-slate-400 hover:text-slate-900 px-3 py-1.5 rounded transition-colors"
-                        >
-                          <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                            <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.166 6.84 9.49.5.09.68-.22.68-.48 0-.24-.01-.87-.01-1.71-2.78.6-3.37-1.34-3.37-1.34-.45-1.14-1.11-1.45-1.11-1.45-.91-.62.07-.6.07-.6 1 .07 1.52 1.03 1.52 1.03.9 1.53 2.36 1.09 2.94.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.26-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0112 6.8c.85.004 1.71.116 2.51.34 1.9-1.29 2.74-1.02 2.74-1.02.55 1.37.2 2.38.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85 0 1.33-.01 2.4-.01 2.73 0 .27.18.58.69.48A10.01 10.01 0 0022 12c0-5.52-4.48-10-10-10z" />
-                          </svg>
-                          View on GitHub
-                        </a>
-                      )}
-                      {proj.demo && (
-                        <a
-                          href={proj.demo}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-600 border border-blue-200 hover:border-blue-400 px-3 py-1.5 rounded transition-colors"
-                        >
-                          <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                          </svg>
-                          Live Demo
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
+        <div className="mt-20">
+          <h3 className="font-display text-[2rem] text-ink">Under the hood</h3>
+          <p className="text-ink-soft mt-1 mb-6">The platform work that runs underneath every feature.</p>
+          <div className="grid md:grid-cols-3 gap-px bg-line border border-line rounded-[6px] overflow-hidden">
+            {platformRows.map((row) => (
+              <div key={row.area} className="bg-white p-6">
+                <p className="kicker-accent">{row.area}</p>
+                <p className="mt-2 font-mono text-sm text-ink">{row.tools}</p>
+                <p className="mt-3 text-[0.95rem] text-ink-soft leading-relaxed">{row.impact}</p>
+              </div>
+            ))}
           </div>
         </div>
-        )}
-
       </div>
     </section>
   );

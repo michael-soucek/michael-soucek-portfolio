@@ -1,159 +1,120 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
+import { useIsEurope } from '../utils/useRegion';
 
 type Role = {
   title: string;
+  company: string;
   period: string;
+  years: string;
   location: string;
+  summary: string;
   bullets: string[];
-  tech?: string[];
-  badge?: string;
+  tech: string[];
 };
 
-type Company = {
-  name: string;
-  accentColor: string;
-  roles: Role[];
-};
-
-const experience: Company[] = [
+const roles: Role[] = [
   {
-    name: 'CVS Health',
-    accentColor: 'bg-red-500',
-    roles: [
-      {
-        title: 'Software Engineer',
-        period: 'Jun 2024 – Present',
-        location: 'Remote',
-        badge: 'Current',
-        bullets: [
-          'Engineered customer-facing scheduling flows on CVS.com serving millions of users — integrating AEM content fragments into an Angular rendering pipeline and reducing cumulative layout shift on high-traffic pharmacy pages.',
-          'Built core scheduling logic for the Pharmacy Appointment Scheduler — overnight time-slot configuration, edge-case modal flows, and high-volume state management in Angular, deployed across 9,000+ CVS locations.',
-          'Developed Health Hub service-creation platform in React with a test-first approach using Vitest — achieving near-100% coverage on all critical workflows and zero regressions at launch.',
-          'Maintained DevSecOps pipeline: Snyk vulnerability scanning, GitLeaks secret rotation, Docker base image upgrades, CircleCI optimisation, and Harness deployment management.',
-        ],
-        tech: ['Angular', 'React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Vitest', 'Docker', 'CircleCI', 'Snyk', 'Harness', 'AEM'],
-      },
-      {
-        title: 'Front-End Engineer',
-        period: 'Jun 2023 – Jun 2024',
-        location: 'Remote',
-        bullets: [
-          'Architected the Intelligent Questionnaire Engine (IQE) in React/Next.js — conditional branching via declarative rule config, dynamic form state managed entirely in React, and a decoupled question schema enabling new questionnaire types without code changes.',
-          'Engineered complex API-driven, multi-step form logic with reusable component architecture — scaling data-driven intake workflows across CVS.com without per-workflow code changes.',
-          "Led WCAG 2.1 accessibility remediation across CVS.com PDPs — auditing and fixing ARIA roles, semantic HTML, keyboard navigation, and colour contrast; acted as squad's designated a11y reviewer; established review criteria adopted as the team's ongoing standard.",
-        ],
-        tech: ['React', 'Next.js', 'TypeScript', 'WCAG 2.1', 'ARIA'],
-      },
+    title: 'Software Development Engineer',
+    company: 'CVS Health',
+    period: 'Jun 2024 – Present',
+    years: '2024 — now',
+    location: 'Remote',
+    summary: 'Promoted June 2024. Now on Health Records in the CVS Health app, after CVS.com scheduling and internal pharmacy tools.',
+    bullets: [
+      'Develop new Flutter/Dart features for Health Records in the CVS Health app (Health 100), including shared widgets used across app and web. Joined the team in September 2026 and moved from learning the stack to shipping features within two months.',
+      'Fix accessibility defects across Health Records, bringing WCAG practice from Angular and React work into Flutter, and implemented missing Adobe Analytics tagging across multiple Health Records pages.',
+      'Built pages and business logic for new GLP-1 scheduling flows on CVS.com Web Scheduling (Angular, Adobe Experience Manager), and fixed functional and accessibility defects across multi-step scheduling flows.',
+      'Built the Intelligent Questionnaire Engine (IQE) in React/Next.js in 2025: conditional branching from declarative rule config, dynamic form state, and a decoupled question schema so new questionnaire types need no code changes.',
+      'Kept building the Appointment Management Tool’s Angular/RxJS UI through 2024: overnight time-slot configuration, edge-case flows, and data tables with search, filtering, and validation.',
+      'Engineered Chronos AI features in React/Next.js: AI-session workflows, iframe embedding, token handling, and SSO routing logic.',
+      'Write unit tests (Vitest, Jest, React Testing Library) alongside features and fixes, and onboarded and mentored an intern on the Web Scheduling team.',
     ],
+    tech: ['Flutter', 'Dart', 'Angular', 'RxJS', 'React', 'Next.js', 'TypeScript', 'AEM', 'Adobe Analytics', 'Vitest', 'Jest'],
   },
   {
-    name: 'Insight Enterprises',
-    accentColor: 'bg-blue-500',
-    roles: [
-      {
-        title: 'Software Engineer Intern',
-        period: 'May 2022 – Dec 2022',
-        location: 'Remote',
-        bullets: [
-          'Built a client portal integrating external ITSM platforms with internal systems using React and RESTful APIs — designing reusable UI components that streamlined cross-platform workflows.',
-          'Developed internal device-management automation tooling across Jamf, Workspace ONE, and Microsoft Intune, managing large-scale deployments and authoring onboarding documentation.',
-        ],
-        tech: ['React', 'HTML/CSS', 'REST APIs', 'Jamf', 'Workspace ONE', 'Microsoft Intune'],
-      },
+    title: 'Digital Development Engineer I',
+    company: 'CVS Health',
+    period: 'Jun 2023 – Jun 2024',
+    years: '2023 — 24',
+    location: 'Remote',
+    summary: 'Joined CVS Health Digital in June 2023.',
+    bullets: [
+      'Led WCAG 2.1 remediation across CVS.com product detail pages (ARIA roles, semantic HTML, keyboard navigation, color contrast) as the squad’s designated accessibility reviewer, and wrote review criteria the team adopted.',
+      'Joined the Appointment Management Tool in January 2024, building core Angular/RxJS UI CVS pharmacies use to manage vaccine scheduling, closures, and time slots across 9,000+ locations.',
     ],
+    tech: ['React', 'Next.js', 'Angular', 'RxJS', 'TypeScript', 'WCAG 2.1', 'ARIA'],
+  },
+  {
+    title: 'Associate Systems Engineer (co-op)',
+    company: 'Insight Enterprises',
+    period: 'May 2022 – Dec 2022',
+    years: '2022',
+    location: 'Remote',
+    summary: 'Fortune 500 IT solutions company.',
+    bullets: [
+      'Built a client portal integrating external ITSM platforms with internal systems using React and REST APIs, with reusable UI components.',
+      'Developed device-management automation tooling across Jamf, Workspace ONE, and Microsoft Intune, and wrote onboarding documentation.',
+    ],
+    tech: ['React', 'REST APIs', 'Jamf', 'Workspace ONE', 'Intune'],
   },
 ];
 
 const ExperienceSection: React.FC = () => {
-  const [isEurope, setIsEurope] = useState(false);
-
-  useEffect(() => {
-    fetch('https://ipapi.co/json/')
-      .then((r) => r.json())
-      .then((data) => {
-        const euCountries = [
-          'AT','BE','BG','CY','CZ','DE','DK','EE','ES','FI','FR','GR','HR',
-          'HU','IE','IT','LT','LU','LV','MT','NL','PL','PT','RO','SE','SI',
-          'SK','NO','CH','IS','LI','GB','NL',
-        ];
-        if (euCountries.includes(data.country_code)) setIsEurope(true);
-      })
-      .catch(() => {});
-  }, []);
+  const isEurope = useIsEurope();
   return (
-    <section id="experience" className="py-24 bg-white">
-      <div className="max-w-4xl mx-auto px-6">
-        <div className="mb-14 text-center">
-          <p className="section-label mb-3">Career</p>
-          <h2 className="text-4xl font-extrabold tracking-tight text-slate-900">Experience</h2>
-          <div className="accent-bar mx-auto mt-4" />
-          <p className="text-slate-400 mt-4 text-sm">3.5 years of enterprise front-end engineering in healthcare technology.</p>
+  <section id="experience" className="py-20 sm:py-28 bg-white border-y border-line scroll-mt-16">
+    <div className="page">
+      <div className="flex flex-wrap items-end justify-between gap-6 mb-14">
+        <div>
+          <p className="kicker-accent mb-4">Experience</p>
+          <h2 className="section-title">Where I have worked</h2>
         </div>
-
-        <div className="space-y-6">
-          {experience.map((company) => (
-            <div key={company.name} className="rounded-lg border border-gray-200 bg-white overflow-hidden">
-              <div className={`h-0.5 w-full ${company.accentColor}`} />
-              <div className="px-6 pt-5 pb-4 border-b border-gray-100">
-                <h3 className="text-lg font-bold text-gray-900">{company.name}</h3>
-              </div>
-
-              <div className="divide-y divide-gray-100">
-                {company.roles.map((role) => (
-                  <div key={role.title} className="px-6 py-5">
-                    <div className="flex flex-wrap items-center gap-2 mb-1">
-                      <span className="font-semibold text-gray-900">{role.title}</span>
-                      {role.badge && (
-                        <span className={`text-xs font-semibold px-2 py-0.5 rounded ${
-                          role.badge === 'Current'
-                            ? 'bg-green-50 text-green-700 border border-green-200'
-                            : 'bg-blue-50 text-blue-700 border border-blue-200'
-                        }`}>
-                          {role.badge}
-                        </span>
-                      )}
-                    </div>
-                    <div className="text-sm text-gray-500 mb-4">{role.period} · {role.location}</div>
-
-                    <ul className="space-y-2 mb-4">
-                      {role.bullets.map((b, i) => (
-                        <li key={i} className="flex items-start gap-2 text-sm text-gray-700">
-                          <span className="mt-1.5 shrink-0 w-1.5 h-1.5 rounded-full bg-gray-400" />
-                          {b}
-                        </li>
-                      ))}
-                    </ul>
-
-                    {role.tech && (
-                      <div className="flex flex-wrap gap-1.5">
-                        {role.tech.map((t) => (
-                          <span key={t} className="text-xs bg-white border border-gray-200 text-gray-600 px-2.5 py-1 rounded font-medium">{t}</span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-10 rounded-lg border border-gray-200 bg-white overflow-hidden">
-          <div className="h-0.5 w-full bg-amber-400" />
-          <div className="px-6 py-5">
-            <div className="flex flex-wrap items-center gap-2 mb-1">
-              <h3 className="text-lg font-bold text-gray-900">Arizona State University</h3>
-              <span className="text-xs font-semibold px-2 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200">Summa Cum Laude</span>
-            </div>
-            <div className="text-sm text-gray-500 mb-2">
-              {isEurope ? 'B.Sc.' : 'B.S.'} Graphic Information Technology · Aug 2017 – Dec 2022 · {isEurope ? 'EQF Level: 6' : 'GPA 4.0'}
-            </div>
-            <p className="text-sm text-gray-700">A degree that bridged engineering and design — giving me the rare ability to think in systems and communicate visually at the same time.</p>
-          </div>
-        </div>
-
+        <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="link-u text-sm font-semibold text-ink">
+          Full résumé (PDF) →
+        </a>
       </div>
-    </section>
+
+      <ol className="space-y-0">
+        {roles.map((r) => (
+          <li key={r.period} className="grid md:grid-cols-[10rem_1fr] gap-4 md:gap-10 border-t border-line py-10 first:border-t-0 first:pt-0">
+            <div>
+              <p className="font-display text-3xl text-ink leading-none">{r.years}</p>
+              <p className="mt-2 font-mono text-[0.72rem] uppercase tracking-[0.12em] text-ink-faint">{r.location}</p>
+            </div>
+            <div>
+              <h3 className="text-xl font-semibold text-ink">
+                {r.title} <span className="text-ink-faint font-normal">at</span> {r.company}
+              </h3>
+              <p className="mt-1 text-sm text-ink-faint">{r.period} · {r.summary}</p>
+              <ul className="mt-5 space-y-3">
+                {r.bullets.map((b, i) => (
+                  <li key={i} className="grid grid-cols-[1rem_1fr] text-[0.98rem] text-ink-soft leading-relaxed">
+                    <span aria-hidden="true" className="text-accent font-mono">—</span>
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+              <ul aria-label="Technologies" className="mt-5 flex flex-wrap gap-1.5">
+                {r.tech.map((t) => <li key={t} className="tag">{t}</li>)}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <div className="mt-6 border-t border-line pt-10 grid md:grid-cols-[10rem_1fr] gap-4 md:gap-10">
+        <p className="font-display text-3xl text-ink leading-none">2017 — 22</p>
+        <div>
+          <h3 className="text-xl font-semibold text-ink">{isEurope ? 'B.Sc.' : 'B.S.'} Graphic Information Technology, Arizona State University</h3>
+          <p className="mt-1 text-sm text-ink-faint">Front-end development and UX · GPA 4.0 · Summa cum laude · Graduated December 2022</p>
+          <p className="mt-4 text-[0.98rem] text-ink-soft leading-relaxed max-w-2xl">
+            A degree that sits between engineering and design, which is why I care how an interface
+            feels as much as how it is built.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
   );
 };
 

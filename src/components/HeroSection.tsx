@@ -1,121 +1,94 @@
 import React from 'react';
-import Typewriter from './Typewriter';
+import { useIsEurope } from '../utils/useRegion';
+
+const stats = [
+  { n: '9,000+', label: 'CVS pharmacies use a scheduling tool I built UI for' },
+  { n: 'Millions', label: 'of CVS.com customers book care through flows I work on' },
+  { n: '3', label: 'UI frameworks shipped to production: Angular, React, Flutter' },
+  { n: '4.0', label: 'GPA, summa cum laude, Arizona State University' },
+];
 
 const HeroSection: React.FC = () => {
+  const isEurope = useIsEurope();
+
+  const spec: Array<[string, React.ReactNode]> = [
+    ['Now', <>Health Records in the CVS Health app <span className="text-ink-faint">· Flutter/Dart</span></>],
+    ['Before', <>CVS.com scheduling <span className="text-ink-faint">· Angular, React/Next.js</span></>],
+    ['Specialty', 'Accessibility (WCAG 2.1), analytics tagging, tested UI'],
+    ['Authorized', isEurope ? 'EU citizen · no sponsorship needed' : 'US citizen · no sponsorship needed'],
+  ];
+
   return (
-    <section className="relative min-h-screen flex flex-col items-center justify-center bg-white overflow-hidden">
+    <section id="top" className="relative overflow-hidden">
+      <div aria-hidden="true" className="hero-grid absolute inset-0 pointer-events-none" />
 
-      {/* Faint warm tinted radial glow — very subtle, not grid */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background: 'radial-gradient(ellipse 80% 60% at 50% 40%, rgba(37,99,235,0.04) 0%, transparent 70%)',
-        }}
-      />
+      <div className="page relative pt-14 sm:pt-24 pb-14 sm:pb-20 grid lg:grid-cols-[1.25fr_1fr] gap-12 lg:gap-16 lg:items-center">
+        <div>
+          <p className="kicker-accent mb-6">Software Engineer · CVS Health</p>
+          <h1 className="font-display text-[4.2rem] sm:text-[7rem] leading-[0.9] tracking-[-0.02em] text-ink">
+            Michael<br />
+            <span className="italic text-accent">Soucek</span>
+          </h1>
+          <p className="mt-8 text-[1.35rem] sm:text-[1.6rem] leading-snug text-ink max-w-xl">
+            I build the screens people use to book care at CVS, and I make sure{' '}
+            <em className="font-display text-[1.15em] not-italic underline decoration-accent decoration-2 underline-offset-[6px]">everyone</em>{' '}
+            can use them.
+          </p>
+          <p className="mt-5 text-base sm:text-lg text-ink-soft leading-relaxed max-w-xl">
+            Front-end engineer at CVS Health for 3+ years, across Angular, React and, since September 2026,
+            Flutter. Accessibility is my specialty: I have fixed it, reviewed it, and built a tool to check it.
+          </p>
 
-      {/* Content */}
-      <div className="relative text-center px-5 sm:px-6 max-w-3xl mx-auto w-full">
-
-        {/* Eyebrow */}
-        <p className="section-label mb-8 tracking-[0.22em]">
-          Software Engineer · CVS Health · 3.5 Years Enterprise Experience
-        </p>
-
-        {/* Name */}
-        <h1 className="text-4xl sm:text-6xl md:text-8xl font-extrabold tracking-tight text-slate-900 leading-none mb-8 w-full overflow-hidden whitespace-nowrap">
-          <Typewriter
-            text="Michael Soucek"
-            segments={[
-              { text: 'Michael', duration: 800, className: 'inline' },
-              { text: '\u00a0Soucek', duration: 800, className: 'text-blue-600 inline' },
-            ]}
-            interSegmentDelay={80}
-            startDelay={200}
-          />
-        </h1>
-
-        {/* Divider */}
-        <div className="flex items-center justify-center gap-4 mb-6">
-          <div className="h-px w-16 bg-slate-200" />
-          <div className="w-1.5 h-1.5 rounded-full bg-blue-500" />
-          <div className="h-px w-16 bg-slate-200" />
+          <div className="mt-9 flex flex-wrap items-center gap-3">
+            <a href="mailto:michaelsoucek73@gmail.com" className="btn-primary">
+              Email me
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+            <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="btn-ghost">
+              Résumé (PDF)
+            </a>
+            <a href="https://www.linkedin.com/in/michael-soucek/" target="_blank" rel="noopener noreferrer" className="btn-ghost">
+              LinkedIn
+            </a>
+            <a href="https://github.com/michael-soucek" target="_blank" rel="noopener noreferrer" className="btn-ghost">
+              GitHub
+            </a>
+          </div>
         </div>
 
-        {/* Tagline */}
-        <p className="text-slate-800 text-xl sm:text-2xl font-semibold leading-snug max-w-2xl mx-auto mb-6">
-          Building enterprise Angular, React, and Next.js applications at production scale.
-        </p>
-
-        {/* Bio */}
-        <p className="text-slate-500 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto mb-10">
-          3.5+ years delivering production web applications, internal tools, and healthcare
-          scheduling workflows at CVS Health. I work across Angular, React, Next.js, TypeScript,
-          REST APIs, accessibility, and reusable component systems — shipping features used by
-          millions of CVS customers and internal pharmacy teams.
-        </p>
-
-        {/* CTA row */}
-        <div className="flex flex-wrap items-center justify-center gap-3">
-          <a
-            href="mailto:michaelsoucek73@gmail.com"
-            className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-6 py-3 rounded transition-colors"
-          >
-            Let's Connect
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-            </svg>
-          </a>
-
-          {/* TODO: Add resume.pdf to /public/ before deploying */}
-          <a
-            href="/resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-sm font-semibold border border-slate-200 text-slate-700 hover:border-slate-400 hover:text-slate-900 px-6 py-3 rounded transition-colors"
-          >
-            View Resume
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M7 17l9.293-9.293M17 17V8H8" />
-            </svg>
-          </a>
-
-          <div className="hidden sm:block h-5 w-px bg-slate-200" />
-
-          {/* GitHub */}
-          <a
-            href="https://github.com/michael-soucek"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-sm font-semibold border border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-400 px-4 py-3 rounded transition-colors"
-          >
-            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.166 6.84 9.49.5.09.68-.22.68-.48 0-.24-.01-.87-.01-1.71-2.78.6-3.37-1.34-3.37-1.34-.45-1.14-1.11-1.45-1.11-1.45-.91-.62.07-.6.07-.6 1 .07 1.52 1.03 1.52 1.03.9 1.53 2.36 1.09 2.94.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.26-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0112 6.8c.85.004 1.71.116 2.51.34 1.9-1.29 2.74-1.02 2.74-1.02.55 1.37.2 2.38.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85 0 1.33-.01 2.4-.01 2.73 0 .27.18.58.69.48A10.01 10.01 0 0022 12c0-5.52-4.48-10-10-10z" />
-            </svg>
-            GitHub
-          </a>
-
-          {/* LinkedIn */}
-          <a
-            href="https://www.linkedin.com/in/michael-soucek/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-sm font-semibold border border-slate-200 text-slate-600 hover:text-blue-600 hover:border-blue-300 px-4 py-3 rounded transition-colors"
-          >
-            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M20.447 20.452h-3.554v-5.569c0-1.327-.026-3.037-1.852-3.037-1.853 0-2.136 1.447-2.136 2.942v5.664H9.353V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.369-1.85 3.602 0 4.268 2.369 4.268 5.451v6.29zM5.337 7.433c-1.144 0-2.07-.928-2.07-2.072 0-1.144.926-2.073 2.07-2.073 1.145 0 2.073.929 2.073 2.073 0 1.144-.928 2.072-2.073 2.072zM7.119 20.452H3.554V9h3.565v11.452z" />
-            </svg>
-            LinkedIn
-          </a>
-        </div>
+        {/* Spec sheet */}
+        <aside aria-label="Profile summary" className="bg-white border border-line rounded-[6px] shadow-[0_1px_0_rgba(21,23,28,0.04),0_18px_40px_-24px_rgba(21,23,28,0.25)]">
+          <div className="flex items-center justify-between px-5 py-3 border-b border-line">
+            <span className="kicker">Profile</span>
+            <span className="font-mono text-[0.7rem] text-ink-faint">Updated Nov 2026</span>
+          </div>
+          <dl className="divide-y divide-line">
+            {spec.map(([k, v]) => (
+              <div key={k} className="grid grid-cols-[6.5rem_1fr] gap-3 px-5 py-3.5">
+                <dt className="font-mono text-[0.72rem] uppercase tracking-[0.12em] text-ink-faint pt-[3px]">{k}</dt>
+                <dd className="text-[0.95rem] text-ink leading-snug">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </aside>
       </div>
 
-      {/* Scroll hint — decorative only */}
-      <div aria-hidden="true" className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-40">
-        <span className="text-xs uppercase tracking-widest text-slate-400">Scroll</span>
-        <div className="w-px h-8 bg-slate-300" />
+      {/* Proof strip */}
+      <div className="border-y border-line bg-white/70 relative">
+        <ul className="page grid grid-cols-2 lg:grid-cols-4">
+          {stats.map((s, i) => (
+            <li
+              key={s.n}
+              className={`py-7 sm:py-9 pr-4 ${i % 2 === 1 ? 'pl-4 sm:pl-6 border-l border-line' : ''} ${i >= 2 ? 'border-t lg:border-t-0 border-line' : ''} ${i === 2 ? 'lg:pl-6 lg:border-l' : ''}`}
+            >
+              <p className="font-display text-5xl sm:text-6xl leading-none text-ink">{s.n}</p>
+              <p className="mt-3 text-sm text-ink-soft leading-snug max-w-[15rem]">{s.label}</p>
+            </li>
+          ))}
+        </ul>
       </div>
-
     </section>
   );
 };
