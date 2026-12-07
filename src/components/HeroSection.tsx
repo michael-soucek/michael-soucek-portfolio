@@ -36,7 +36,7 @@ const HeroSection: React.FC = () => {
           </p>
           <p className="mt-5 text-base sm:text-lg text-ink-soft leading-relaxed max-w-xl">
             Front-end engineer at CVS Health for 3+ years, across Angular, React and, since September 2026,
-            Flutter. Accessibility is my specialty: I have fixed it, reviewed it, and built a tool to check it.
+            Flutter. Accessibility is my specialty: I have fixed it and reviewed it.
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-3">

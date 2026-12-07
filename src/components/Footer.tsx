@@ -8,7 +8,7 @@ const Footer: React.FC = () => (
         <span className="mx-2" aria-hidden="true">·</span>
         Software Engineer
       </p>
-      <p>Built with React and Tailwind CSS, and checked with my own accessibility tool.</p>
+      <p>Built with React and Tailwind CSS.</p>
     </div>
   </footer>
 );

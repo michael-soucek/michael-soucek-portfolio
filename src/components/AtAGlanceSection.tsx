@@ -17,11 +17,6 @@ const thread = [
     where: 'CVS Health app, in Flutter',
     what: 'Took the same practice into a new framework: accessibility fixes were among my first contributions to Health Records.',
   },
-  {
-    when: 'Own time',
-    where: 'checkaccessibility.org',
-    what: 'Built a free WCAG checker for websites and PDFs on my own time, from the scanning server to a browser extension.',
-  },
 ];
 
 const AtAGlanceSection: React.FC = () => {

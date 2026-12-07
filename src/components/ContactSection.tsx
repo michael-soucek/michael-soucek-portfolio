@@ -7,7 +7,7 @@ const ContactSection: React.FC = () => {
 
   const summary =
     `Michael Soucek: Software Engineer at CVS Health (3+ years). Front-end in Angular, React/Next.js, TypeScript, and Flutter/Dart. ` +
-    `Specialty: accessibility (WCAG 2.1); built checkaccessibility.org. ` +
+    `Specialty: accessibility (WCAG 2.1). ` +
     `${isEurope ? 'Hungarian (EU) citizen, no sponsorship needed in the EU/EEA.' : 'US citizen, no sponsorship needed.'} ` +
     `michaelsoucek73@gmail.com · michael-soucek-portfolio.vercel.app`;
 
